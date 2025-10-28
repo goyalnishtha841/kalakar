@@ -552,28 +552,21 @@
 
 // export default Studio;
 
-// frontend/src/pages/Studio.tsx
 import { useState, useRef } from "react";
-import { Mic, Image as ImageIcon, Wand2, Share2, LogOut, Square, Languages, Globe } from "lucide-react";
+import { Mic, Image as ImageIcon, Wand2, Share2, LogOut, Square, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import LanguageSelector from "../pages/LanguageSelection";
 
 // API Configuration
 const API_BASE_URL = 'http://127.0.0.1:5001';
 
 const Studio = () => {
   const navigate = useNavigate();
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [isRecording, setIsRecording] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [punjabiText, setPunjabiText] = useState("");
@@ -613,12 +606,10 @@ const Studio = () => {
 
       mediaRecorder.start();
       setIsRecording(true);
-      toast.success(language === 'pa' ? 'ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਹੋਈ!' : 'Recording started!');
+      toast.success("Recording started!");
     } catch (error) {
       console.error("Error starting recording:", error);
-      toast.error(language === 'pa' 
-        ? 'ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਫਲ। ਕਿਰਪਾ ਕਰਕੇ ਮਾਈਕ੍ਰੋਫੋਨ ਅਧਿਕਾਰ ਜਾਂਚੋ।' 
-        : 'Failed to start recording. Please check microphone permissions.');
+      toast.error(t('studio.error.recording'));
     }
   };
 
@@ -626,7 +617,7 @@ const Studio = () => {
     if (mediaRecorderRef.current && isRecording) {
       mediaRecorderRef.current.stop();
       setIsRecording(false);
-      toast.info(language === 'pa' ? 'ਰਿਕਾਰਡਿੰਗ ਬੰਦ। ਲਿਖਤ ਰੂਪ ਵਿੱਚ ਬਦਲ ਰਿਹਾ ਹੈ...' : 'Recording stopped. Transcribing...');
+      toast.info("Recording stopped. Transcribing...");
     }
   };
 
@@ -635,9 +626,7 @@ const Studio = () => {
       console.log("Transcribing audio blob of size:", blob.size);
       
       if (blob.size < 100) {
-        toast.error(language === 'pa' 
-          ? 'ਰਿਕਾਰਡਿੰਗ ਬਹੁਤ ਛੋਟੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 1 ਸਕਿੰਟ ਲਈ ਰਿਕਾਰਡ ਕਰੋ।'
-          : 'Recording is too short. Please record for at least 1 second.');
+        toast.error("Recording is too short. Please record for at least 1 second.");
         return;
       }
 
@@ -654,22 +643,20 @@ const Studio = () => {
 
       if (response.ok) {
         setPunjabiText(data.punjabi_text);
-        toast.success(language === 'pa' ? 'ਆਡੀਓ ਸਫਲਤਾਪੂਰਵਕ ਲਿਖਤ ਰੂਪ ਵਿੱਚ ਬਦਲਿਆ!' : 'Audio transcribed successfully!');
+        toast.success("Audio transcribed successfully!");
       } else {
         console.error("Transcription error:", data.error);
-        toast.error(data.error || (language === 'pa' ? 'ਆਡੀਓ ਲਿਖਤ ਰੂਪ ਵਿੱਚ ਬਦਲਣ ਵਿੱਚ ਅਸਫਲ' : 'Failed to transcribe audio'));
+        toast.error(data.error || "Failed to transcribe audio");
       }
     } catch (error) {
       console.error("Error transcribing audio:", error);
-      toast.error(language === 'pa' 
-        ? 'ਸਰਵਰ ਨਾਲ ਜੁੜਨ ਵਿੱਚ ਅਸਫਲ। ਪੱਕਾ ਕਰੋ ਕਿ ਬੈਕਐਂਡ ਪੋਰਟ 5000 ਤੇ ਚੱਲ ਰਿਹਾ ਹੈ।'
-        : 'Failed to connect to server. Make sure backend is running on port 5000.');
+      toast.error("Failed to connect to server. Make sure backend is running on port 5001.");
     }
   };
 
   const handleTranslate = async () => {
     if (!punjabiText) {
-      toast.error(language === 'pa' ? 'ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਡੀਓ ਰਿਕਾਰਡ ਕਰੋ' : 'Please record audio first');
+      toast.error("Please record audio first");
       return;
     }
 
@@ -687,13 +674,13 @@ const Studio = () => {
 
       if (response.ok) {
         setEnglishText(data.english_text);
-        toast.success(language === 'pa' ? 'ਅਨੁਵਾਦ ਪੂਰਾ ਹੋਇਆ!' : 'Translation completed!');
+        toast.success("Translation completed!");
       } else {
-        toast.error(data.error || (language === 'pa' ? 'ਅਨੁਵਾਦ ਕਰਨ ਵਿੱਚ ਅਸਫਲ' : 'Failed to translate'));
+        toast.error(data.error || "Failed to translate");
       }
     } catch (error) {
       console.error("Error translating:", error);
-      toast.error(language === 'pa' ? 'ਪਾਠ ਦਾ ਅਨੁਵਾਦ ਕਰਨ ਵਿੱਚ ਅਸਫਲ' : 'Failed to translate text');
+      toast.error(t('studio.error.translation'));
     } finally {
       setIsTranslating(false);
     }
@@ -718,25 +705,25 @@ const Studio = () => {
 
         if (response.ok) {
           setImageUrl(data.image_url);
-          toast.success(language === 'pa' ? 'ਚਿੱਤਰ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਲੋਡ ਹੋਇਆ!' : 'Image uploaded successfully!');
+          toast.success("Image uploaded successfully!");
         } else {
-          toast.error(data.error || (language === 'pa' ? 'ਚਿੱਤਰ ਅੱਪਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ' : 'Failed to upload image'));
+          toast.error(data.error || "Failed to upload image");
         }
       } catch (error) {
         console.error("Error uploading image:", error);
-        toast.error(language === 'pa' ? 'ਚਿੱਤਰ ਅੱਪਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ' : 'Failed to upload image');
+        toast.error("Failed to upload image");
       }
     }
   };
 
   const handleGenerateContent = async () => {
     if (!englishText) {
-      toast.error(language === 'pa' ? 'ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੇ ਆਡੀਓ ਦਾ ਅਨੁਵਾਦ ਕਰੋ' : 'Please translate your audio first');
+      toast.error("Please translate your audio first");
       return;
     }
 
     setIsGenerating(true);
-    toast.info(language === 'pa' ? 'ਸਮੱਗਰੀ ਬਣਾ ਰਿਹਾ ਹੈ...' : 'Generating content...');
+    toast.info(t('studio.generating'));
 
     try {
       const response = await fetch(`${API_BASE_URL}/api/generate_content`, {
@@ -755,20 +742,20 @@ const Studio = () => {
       if (response.ok) {
         const formattedContent = `${data.description}\n\n${data.captions}`;
         setGeneratedContent(formattedContent);
-        toast.success(language === 'pa' ? 'ਸਮੱਗਰੀ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਈ ਗਈ!' : 'Content generated successfully!');
+        toast.success("Content generated successfully!");
       } else {
-        toast.error(data.error || (language === 'pa' ? 'ਸਮੱਗਰੀ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ' : 'Failed to generate content'));
+        toast.error(data.error || "Failed to generate content");
       }
     } catch (error) {
       console.error("Error generating content:", error);
-      toast.error(language === 'pa' ? 'ਸਮੱਗਰੀ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ' : 'Failed to generate content');
+      toast.error(t('studio.error.generation'));
     } finally {
       setIsGenerating(false);
     }
   };
 
   const handleLogout = () => {
-    toast.success(language === 'pa' ? 'ਸਫਲਤਾਪੂਰਵਕ ਲੌਗਆਉਟ ਹੋਇਆ' : 'Logged out successfully');
+    toast.success("Logged out successfully");
     navigate("/");
   };
 
@@ -783,25 +770,13 @@ const Studio = () => {
             </div>
             <div>
               <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Kalakaar AI
+                {t('dashboard.title')}
               </h1>
-              <p className="text-xs text-muted-foreground">
-                {language === 'pa' ? 'ਸਮੱਗਰੀ ਰਚਨਾ ਸਟੂਡੀਓ' : 'Content Creation Studio'}
-              </p>
+              <p className="text-xs text-muted-foreground">{t('studio.title')}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {/* Language Selector */}
-            <Select value={language} onValueChange={(value: any) => setLanguage(value)}>
-              <SelectTrigger className="w-[140px]">
-                <Globe className="w-4 h-4 mr-2" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">English</SelectItem>
-                <SelectItem value="pa">ਪੰਜਾਬੀ</SelectItem>
-              </SelectContent>
-            </Select>
+            <LanguageSelector />
             <Button variant="outline" className="gap-2">
               <Share2 className="w-4 h-4" />
               {t('nav.shareContent')}
@@ -819,11 +794,11 @@ const Studio = () => {
         <div className="mb-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
             <Wand2 className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">{t('studio.aiTranslate')}</span>
+            <span className="text-sm font-medium text-primary">{t('studio.tagline')}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-2">{t('studio.title')}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-2">{t('studio.hero.title')}</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            {t('studio.description')}
+            {t('studio.hero.subtitle')}
           </p>
         </div>
 
@@ -836,9 +811,9 @@ const Studio = () => {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-3">
                     <Mic className="w-6 h-6 text-white" />
                   </div>
-                  <CardTitle className="text-xl mb-2">{t('studio.step1')}</CardTitle>
+                  <CardTitle className="text-xl mb-2">{t('studio.step1.title')}</CardTitle>
                   <CardDescription>
-                    {t('studio.step1Desc')}
+                    {t('studio.step1.desc')}
                   </CardDescription>
                 </div>
               </div>
@@ -852,7 +827,7 @@ const Studio = () => {
                 }`}>
                   <Mic className={`w-12 h-12 mb-3 ${isRecording ? 'text-primary' : 'text-muted-foreground'}`} />
                   <p className="text-sm text-muted-foreground">
-                    {isRecording ? t('studio.recordingInProgress') : t('studio.clickToStart')}
+                    {isRecording ? t('studio.recording') : t('studio.clicktostart')}
                   </p>
                 </div>
                 
@@ -863,7 +838,7 @@ const Studio = () => {
                     className="flex-1 h-12 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-medium disabled:opacity-50"
                   >
                     <Mic className="w-4 h-4 mr-2" />
-                    {isRecording ? t('studio.recording') : t('studio.startRecording')}
+                    {isRecording ? t('studio.recording') : t('studio.startrecording')}
                   </Button>
                   
                   {isRecording && (
@@ -873,7 +848,7 @@ const Studio = () => {
                       className="h-12 px-6"
                     >
                       <Square className="w-4 h-4 mr-2" />
-                      {t('studio.stop')}
+                      {t('studio.stoprecording')}
                     </Button>
                   )}
                 </div>
@@ -882,7 +857,7 @@ const Studio = () => {
                 {punjabiText && (
                   <div className="mt-4 p-4 rounded-lg bg-gradient-to-br from-primary/5 to-secondary/5 border border-primary/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm font-semibold text-primary">📝 {t('studio.punjabiText')}</span>
+                      <span className="text-sm font-semibold text-primary">{t('studio.punjabitext')}</span>
                     </div>
                     <p className="text-sm text-foreground leading-relaxed">{punjabiText}</p>
                   </div>
@@ -896,7 +871,7 @@ const Studio = () => {
                     className="w-full h-12 bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white font-medium"
                   >
                     <Languages className="w-4 h-4 mr-2" />
-                    {isTranslating ? t('studio.translating') : t('studio.translateToEnglish')}
+                    {isTranslating ? t('studio.translating') : t('studio.translate')}
                   </Button>
                 )}
 
@@ -904,7 +879,7 @@ const Studio = () => {
                 {englishText && (
                   <div className="mt-4 p-4 rounded-lg bg-gradient-to-br from-secondary/5 to-accent/5 border border-secondary/20">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm font-semibold text-secondary">🌐 {t('studio.englishTranslation')}</span>
+                      <span className="text-sm font-semibold text-secondary">{t('studio.englishtranslation')}</span>
                     </div>
                     <p className="text-sm text-foreground leading-relaxed">{englishText}</p>
                   </div>
@@ -921,9 +896,9 @@ const Studio = () => {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center mb-3">
                     <ImageIcon className="w-6 h-6 text-white" />
                   </div>
-                  <CardTitle className="text-xl mb-2">{t('studio.step2')}</CardTitle>
+                  <CardTitle className="text-xl mb-2">{t('studio.step2.title')}</CardTitle>
                   <CardDescription>
-                    {t('studio.step2Desc')}
+                    {t('studio.step2.desc')}
                   </CardDescription>
                 </div>
               </div>
@@ -942,7 +917,7 @@ const Studio = () => {
                   ) : (
                     <>
                       <ImageIcon className="w-12 h-12 text-muted-foreground mb-3" />
-                      <p className="text-sm text-muted-foreground">{t('studio.noFileSelected')}</p>
+                      <p className="text-sm text-muted-foreground">{t('studio.nofileselected')}</p>
                     </>
                   )}
                 </div>
@@ -952,7 +927,7 @@ const Studio = () => {
                     className="w-full h-12 bg-gradient-to-r from-secondary to-accent hover:opacity-90 text-white font-medium"
                     onClick={() => document.getElementById('image-upload')?.click()}
                   >
-                    📷 {t('studio.chooseImage')}
+                    📷 {t('studio.chooseimage')}
                   </Button>
                   <input
                     id="image-upload"
@@ -974,9 +949,9 @@ const Studio = () => {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-primary flex items-center justify-center mb-3">
                     <Wand2 className="w-6 h-6 text-white" />
                   </div>
-                  <CardTitle className="text-xl mb-2">{t('studio.step3')}</CardTitle>
+                  <CardTitle className="text-xl mb-2">{t('studio.step3.title')}</CardTitle>
                   <CardDescription>
-                    {t('studio.step3Desc')}
+                    {t('studio.step3.desc')}
                   </CardDescription>
                 </div>
               </div>
@@ -989,7 +964,7 @@ const Studio = () => {
                   className="w-full h-14 bg-gradient-to-r from-accent via-secondary to-primary hover:opacity-90 text-white font-medium text-lg disabled:opacity-50"
                 >
                   <Wand2 className="w-5 h-5 mr-2" />
-                  {isGenerating ? t('studio.generating') : `✨ ${t('studio.generateContent')}`}
+                  {isGenerating ? t('studio.generating') : `✨ ${t('studio.generatecontent')}`}
                 </Button>
 
                 {generatedContent && (
@@ -998,9 +973,9 @@ const Studio = () => {
                       <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                         <Wand2 className="w-4 h-4 text-white" />
                       </div>
-                      <h3 className="font-semibold text-lg">{t('studio.generatedContent')}</h3>
+                      <h3 className="font-semibold text-lg">{t('studio.generatedcontent')}</h3>
                       <span className="ml-auto text-xs bg-primary/10 text-primary px-3 py-1 rounded-full">
-                        {t('studio.aiPowered')}
+                        {t('studio.aipowered')}
                       </span>
                     </div>
                     <div className="bg-card p-4 rounded-lg border">
@@ -1012,7 +987,7 @@ const Studio = () => {
                         className="flex-1"
                         onClick={() => {
                           navigator.clipboard.writeText(generatedContent);
-                          toast.success(language === 'pa' ? 'ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ!' : 'Copied to clipboard!');
+                          toast.success("Copied to clipboard!");
                         }}
                       >
                         📋 {t('studio.copy')}
