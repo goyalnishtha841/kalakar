@@ -366,7 +366,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.logout': 'Logout',
     'nav.dashboard': 'Dashboard',
     'nav.studio': 'Studio',
-    'nav.home': 'Back to Home',
+    'nav.backToHome': 'Back to Home',
+    'nav.shareContent':"Share",
     
     // Landing Page
     'landing.tagline': 'AI-Powered Content Creation for Artisans',
@@ -385,6 +386,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Dashboard
     'dashboard.welcome': 'Welcome to',
     'dashboard.tagline': 'Transform Your Artisan Business',
+    'dashboard.title':'Kalakar AI',
     'dashboard.description': 'Empowering local artisans to create compelling social media content by translating Punjabi product descriptions into professional English with engaging captions and optimized posts.',
     'dashboard.cta.free': 'Start Creating Free',
     'dashboard.cta.title': 'Ready to Transform Your Business?',
@@ -472,11 +474,18 @@ const translations: Record<Language, Record<string, string>> = {
     'signup.firstName': 'First Name',
     'signup.lastName': 'Last Name',
     'signup.phone': 'Phone Number',
+    'signup.email': 'Email Address',
+    'signup.password': 'Password',
     'signup.location': 'Location',
+    'signup.subtitle':'Join the artisan community',
+    'signup.title':'Create Account',
+    'signup.description':'Start your journey as a digital artisan with AI-powered content creation',
+    'signup.alreadyHaveAccount':'Already have an account?',
+    'signup.signInHere':'Sign in here',
     'signup.craftType': 'Craft Type',
     'signup.confirmPassword': 'Confirm Password',
     'signup.createAccount': 'Create Account',
-    'signup.haveAccount': 'Already have an account?',
+    // 'signup.haveAccount': 'Already have an account?',
     'signup.joinCommunity': 'Join the Artisan Community',
     'signup.feature.support': 'Community support',
     'signup.firstNamePlaceholder': 'Enter first name',
@@ -493,6 +502,12 @@ const translations: Record<Language, Record<string, string>> = {
     'signup.craft.woodwork': 'Woodwork',
     'signup.craft.metalwork': 'Metalwork',
     'signup.craft.other': 'Other',
+    'signup.journey':'Start Your Artisan Journey',
+    'signup.journeyDesc':'Join thousands of artisans who are already using AI to create compelling content and grow their businesses',
+    'signup.feature1': 'Free AI content generation',
+    'signup.feature2': 'Multi-language support',
+    'signup.feature3': 'Social media optimization',
+    'signup.feature4': 'Community Support',
     
     // Footer
     'footer.copyright': '© 2025 Kalakaar AI. Empowering artisans with AI-powered content creation.',
@@ -505,7 +520,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.logout': 'ਲੌਗਆਉਟ',
     'nav.dashboard': 'ਡੈਸ਼ਬੋਰਡ',
     'nav.studio': 'ਸਟੂਡੀਓ',
-    'nav.home': 'ਘਰ ਵਾਪਸ',
+    'nav.backToHome': 'ਘਰ ਵਾਪਸ',
+    'nav.shareContent':"ਸਾਂਝਾ ਕਰੋ",
     
     // Landing Page
     'landing.tagline': 'ਕਾਰੀਗਰਾਂ ਲਈ AI-ਸੰਚਾਲਿਤ ਸਮੱਗਰੀ ਨਿਰਮਾਣ',
@@ -530,6 +546,7 @@ const translations: Record<Language, Record<string, string>> = {
     'dashboard.cta.subtitle': 'ਹਜ਼ਾਰਾਂ ਕਾਰੀਗਰਾਂ ਨਾਲ ਸ਼ਾਮਲ ਹੋਵੋ ਜੋ ਪਹਿਲਾਂ ਹੀ ਆਪਣੇ ਕਾਰੋਬਾਰ ਨੂੰ ਵਧਾਉਣ ਲਈ AI ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹਨ।',
     'dashboard.stats.artisans': 'ਸਰਗਰਮ ਕਾਰੀਗਰ',
     'dashboard.stats.content': 'ਸਮੱਗਰੀ ਬਣਾਈ',
+    'dashboard.title':'ਕਲਾਕਾਰ AI',
     'dashboard.stats.free': 'ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮੁਫ਼ਤ',
     
     // Features
@@ -610,7 +627,10 @@ const translations: Record<Language, Record<string, string>> = {
     // Sign Up
     'signup.firstName': 'ਪਹਿਲਾ ਨਾਮ',
     'signup.lastName': 'ਆਖਰੀ ਨਾਮ',
+    'signup.title': 'ਸਾਈਨ ਅੱਪ',
+    'signup.description': 'ਆਪਣੇ ਖਾਤੇ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਆਪਣੀਆਂ ਪ੍ਰਮਾਣ ਪੱਤਰ ਦਰਜ ਕਰੋ',
     'signup.phone': 'ਫੋਨ ਨੰਬਰ',
+    'signup.email': 'ਈਮੇਲ ਪਤਾ',
     'signup.location': 'ਸਥਾਨ',
     'signup.craftType': 'ਕਲਾ ਦੀ ਕਿਸਮ',
     'signup.confirmPassword': 'ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ',
@@ -632,6 +652,16 @@ const translations: Record<Language, Record<string, string>> = {
     'signup.craft.woodwork': 'ਲੱਕੜ ਦਾ ਕੰਮ',
     'signup.craft.metalwork': 'ਧਾਤ ਦਾ ਕੰਮ',
     'signup.craft.other': 'ਹੋਰ',
+    'signup.journey':'ਆਪਣੀ ਕਾਰੀਗਰ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰੋ',
+    'signup.journeyDesc':'ਹਜ਼ਾਰਾਂ ਕਾਰੀਗਰਾਂ ਨਾਲ ਜੁੜੋ ਜੋ ਪਹਿਲਾਂ ਹੀ ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਸਮੱਗਰੀ ਬਣਾਉਣ ਅਤੇ ਆਪਣੇ ਕਾਰੋਬਾਰਾਂ ਨੂੰ ਵਧਾਉਣ ਲਈ AI ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹਨ',
+    'signup.feature1': 'ਮੁਫ਼ਤ AI ਸਮੱਗਰੀ ਉਤਪਾਦਨ',
+    'signup.feature2': 'ਬਹੁ-ਭਾਸ਼ਾਈ ਸਹਾਇਤਾ',
+    'signup.feature3': 'ਸੋਸ਼ਲ ਮੀਡੀਆ ਅਨੁਕੂਲਨ',
+    'signup.feature4': 'ਕਮਿਊਨਿਟੀ ਸਹਾਇਤਾ',
+    'signup.subtitle':'ਕਾਰੀਗਰ ਕਮਿਊਨਿਟੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ',
+    'signup.password': 'ਪਾਸਵਰਡ',
+    'signup.alreadyHaveAccount':'ਕੀ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ?',
+    'signup.signInHere':'ਇੱਥੇ ਸਾਈਨ ਇਨ ਕਰੋ',
     
     // Footer
     'footer.copyright': '© 2025 ਕਲਾਕਾਰ AI. AI-ਸੰਚਾਲਿਤ ਸਮੱਗਰੀ ਨਿਰਮਾਣ ਨਾਲ ਕਾਰੀਗਰਾਂ ਨੂੰ ਸ਼ਕਤੀਸ਼ਾਲੀ ਬਣਾਉਣਾ।',
@@ -644,7 +674,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.logout': 'लॉगआउट',
     'nav.dashboard': 'डैशबोर्ड',
     'nav.studio': 'स्टूडियो',
-    'nav.home': 'होम पर वापस',
+    'nav.backToHome': 'होम पर वापस',
+    'nav.shareContent':"साझा करें",
     
     // Landing Page
     'landing.tagline': 'कारीगरों के लिए AI-संचालित सामग्री निर्माण',
@@ -670,6 +701,7 @@ const translations: Record<Language, Record<string, string>> = {
     'dashboard.stats.artisans': 'सक्रिय कारीगर',
     'dashboard.stats.content': 'सामग्री बनाई गई',
     'dashboard.stats.free': 'शुरू करने के लिए मुफ़्त',
+    'dashboard.title':'कलाकार AI',
     
     // Features
     'features.ai.title': 'AI-संचालित अनुवाद',
@@ -771,6 +803,18 @@ const translations: Record<Language, Record<string, string>> = {
     'signup.craft.woodwork': 'लकड़ी का काम',
     'signup.craft.metalwork': 'धातु का काम',
     'signup.craft.other': 'अन्य',
+    'signup.journey':'अपनी कारीगर यात्रा शुरू करें',
+    'signup.journeyDesc':'उन हज़ारों कारीगरों से जुड़ें जो पहले से ही आकर्षक सामग्री बनाने और अपने व्यवसायों को बढ़ाने के लिए AI का उपयोग कर रहे हैं',
+    'signup.feature1': 'मुफ़्त AI सामग्री निर्माण',
+    'signup.feature2': 'बहु-भाषा समर्थन',
+    'signup.feature3': 'सोशल मीडिया ऑप्टिमाइज़ेशन',
+    'signup.feature4': 'समुदाय समर्थन',
+    'signup.subtitle':'कारीगर समुदाय में शामिल हों',
+    'signup.password': 'पासवर्ड',
+    'signup.alreadyHaveAccount':'पहले से ही एक खाता है?',
+    'signup.signInHere':'यहां साइन इन करें',
+    'signup.title': 'साइन अप',
+    'signup.description': 'अपने खाते तक पहुंचने के लिए अपनी साख (क्रेडेंशियल्स) दर्ज करें',
     
     // Footer
     'footer.copyright': '© 2025 कलाकार AI. AI-संचालित सामग्री निर्माण के साथ कारीगरों को सशक्त बनाना।',
